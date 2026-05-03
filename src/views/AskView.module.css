@@ -1,0 +1,198 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 130px);
+  max-height: 640px;
+  gap: 12px;
+}
+
+/* ── Toolbar (profile selector + clear) ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.profileSelect {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  max-width: 220px;
+}
+.profileSelect:hover { border-color: var(--border2); }
+.profileSelect:focus { outline: none; border-color: var(--pink); }
+
+.clearBtn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+.clearBtn:hover { border-color: var(--border2); color: var(--muted); }
+
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.chatArea {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 4px;
+  padding-bottom: 4px;
+}
+
+/* Messages */
+.msgRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  animation: fadeIn 0.18s ease;
+}
+.userRow { flex-direction: row-reverse; }
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  border: 1px solid var(--pink-border);
+  color: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  border-radius: 14px;
+}
+
+.aiBubble {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  color: var(--text);
+}
+
+.userBubble {
+  background: var(--pink);
+  border: none;
+  border-bottom-right-radius: 4px;
+  color: #fff;
+}
+
+.thinking {
+  color: var(--muted);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+/* Sources */
+.sources {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sourcesLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+.sourceChip {
+  background: var(--surf2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sourceHandle { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--pink); }
+.sourceText   { font-size: 12px; color: var(--muted); }
+
+/* Suggestions */
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+  transition: border-color 0.15s, color 0.15s;
+}
+.chip:hover { border-color: var(--border2); color: var(--text); }
+
+/* Input bar */
+.inputBar {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.input {
+  flex: 1;
+  padding: 11px 14px;
+}
+.input:disabled { opacity: 0.5; cursor: not-allowed; }
+.sendBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--pink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sendBtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.sendBtn:not(:disabled):hover { opacity: 0.88; }
+
+/* ── Markdown rendering inside AI bubbles ── */
+.mdP      { margin: 0 0 8px 0; line-height: 1.65; }
+.mdP:last-child { margin-bottom: 0; }
+.mdUl     { margin: 6px 0 8px 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.mdOl     { margin: 6px 0 8px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.mdLi     { line-height: 1.6; }
+.mdStrong { font-weight: 600; color: var(--text); }
+.mdH      { font-weight: 600; font-size: 14px; margin: 10px 0 4px 0; color: var(--text); }

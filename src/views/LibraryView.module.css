@@ -1,0 +1,84 @@
+.wrap { animation: fadeIn 0.2s ease; }
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.count        { font-size: 13px; color: var(--muted); }
+.offlineNote  { font-size: 11px; color: var(--amber); margin-left: auto; }
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  transition: border-color 0.15s;
+}
+.card:hover { border-color: var(--border2); }
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  border: 1px solid var(--pink-border);
+  color: var(--pink);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info { flex: 1; min-width: 0; }
+.handle { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; }
+.sub    { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.stats { display: flex; gap: 14px; flex-shrink: 0; }
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+.statNum   { font-size: 16px; font-weight: 600; }
+.statLabel { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.statBlue .statNum { color: var(--blue); }
+
+.deleteBtn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.deleteBtn:hover:not(:disabled) { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+.deleteBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* States */
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 48px 0;
+}
+.empty { text-align: center; padding: 48px 0; }
+.emptyTitle { font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+.emptySub   { font-size: 13px; color: var(--dim); }

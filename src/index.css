@@ -1,0 +1,101 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:         #0c0c0d;
+  --surface:    #141417;
+  --surf2:      #1b1b1f;
+  --surf3:      #222226;
+  --border:     rgba(255, 255, 255, 0.07);
+  --border2:    rgba(255, 255, 255, 0.13);
+  --text:       #efefef;
+  --muted:      #888;
+  --dim:        #444;
+
+  --pink:           #e1306c;
+  --pink-soft:      rgba(225, 48, 108, 0.12);
+  --pink-border:    rgba(225, 48, 108, 0.28);
+
+  --green:          #27ae7a;
+  --green-soft:     rgba(39, 174, 122, 0.12);
+  --green-border:   rgba(39, 174, 122, 0.28);
+
+  --blue:           #4f8ef7;
+  --blue-soft:      rgba(79, 142, 247, 0.10);
+  --blue-border:    rgba(79, 142, 247, 0.28);
+
+  --amber:          #e8a435;
+  --amber-soft:     rgba(232, 164, 53, 0.12);
+  --amber-border:   rgba(232, 164, 53, 0.28);
+
+  --red:            #e05252;
+  --red-soft:       rgba(224, 82, 82, 0.12);
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  18px;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar         { width: 6px; height: 6px; }
+::-webkit-scrollbar-track   { background: transparent; }
+::-webkit-scrollbar-thumb   { background: var(--surf3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--dim); }
+
+/* Global input / textarea */
+input, textarea {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surf2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus {
+  border-color: var(--pink);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--dim);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s, transform 0.1s;
+}
+button:active {
+  transform: scale(0.97);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}

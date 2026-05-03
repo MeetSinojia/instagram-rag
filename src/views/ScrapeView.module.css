@@ -1,0 +1,190 @@
+.wrap   { max-width: 560px; margin: 0 auto; animation: fadeIn 0.2s ease; }
+
+.desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.inputGroup { margin-bottom: 0; }
+
+.inputRow {
+  display: flex;
+  gap: 10px;
+}
+
+.input {
+  flex: 1;
+  padding: 10px 14px;
+  font-family: 'DM Mono', monospace;
+}
+
+.btnScrape {
+  background: var(--pink);
+  border: none;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.btnScrape:disabled { opacity: 0.4; cursor: not-allowed; }
+.btnScrape:not(:disabled):hover { opacity: 0.88; }
+
+.btnSecondary {
+  background: none;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+.btnSecondary:hover { border-color: var(--border2); background: var(--surf2); }
+
+/* Progress card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  animation: fadeIn 0.2s ease;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.handle {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: var(--pink);
+}
+
+.statusLabel {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Steps */
+.steps { display: flex; flex-direction: column; gap: 0; }
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  transition: opacity 0.2s;
+}
+.step:last-child { border-bottom: none; }
+
+.stepIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  transition: all 0.2s;
+}
+
+.done .stepIcon {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+.active .stepIcon {
+  background: var(--surf2);
+  border-color: var(--border2);
+  color: var(--muted);
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dim);
+  display: block;
+}
+
+.stepText { display: flex; flex-direction: column; gap: 1px; }
+
+.stepLabel {
+  font-size: 13px;
+  color: var(--dim);
+  transition: color 0.2s;
+}
+.done .stepLabel, .active .stepLabel { color: var(--text); }
+
+.stepDetail {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--dim);
+  transition: color 0.2s;
+}
+.done .stepDetail { color: var(--muted); }
+
+/* Results */
+.resultRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.resultBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--surf2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 18px;
+  min-width: 72px;
+}
+
+.resultBadge[data-color="green"] { background: var(--green-soft); border-color: var(--green-border); }
+.resultBadge[data-color="blue"]  { background: var(--blue-soft);  border-color: var(--blue-border);  }
+.resultBadge[data-color="pink"]  { background: var(--pink-soft);  border-color: var(--pink-border);  }
+
+.badgeNum  { font-size: 16px; font-weight: 600; }
+.badgeLabel { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.resultBadge[data-color="green"] .badgeNum { color: var(--green); }
+.resultBadge[data-color="blue"]  .badgeNum { color: var(--blue);  }
+.resultBadge[data-color="pink"]  .badgeNum { color: var(--pink);  }
+
+/* Error */
+.errorBox {
+  margin-top: 16px;
+  background: var(--red-soft);
+  border: 1px solid rgba(224,82,82,0.25);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
